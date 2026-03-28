@@ -1,0 +1,259 @@
+.container {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.gameLayout {
+  display: flex;
+  gap: 2rem;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .gameLayout {
+    flex-direction: column;
+  }
+}
+
+.card {
+  background: white;
+  border-radius: 30px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.webcamArea {
+  width: 100%;
+  aspect-ratio: 1/1;
+  background: #f0f0f0;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.webcamArea canvas {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+.predictionArea {
+  width: 100%;
+  padding-top: 1.5rem;
+}
+
+.predictionTitle {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #FF1493;
+  margin-bottom: 1rem;
+}
+
+.probItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.labelName {
+  width: 70px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #666;
+}
+
+.barContainer {
+  flex: 1;
+  height: 10px;
+  background: #f0f0f0;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+.scissors { background: #FF6B6B; }
+.rock { background: #4ECDC4; }
+.paper { background: #45B7D1; }
+
+.probValue {
+  width: 50px;
+  font-size: 0.9rem;
+  text-align: right;
+  color: #999;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1.5rem;
+  background: var(--pastel-purple, #f8f6ff);
+  border-radius: 20px;
+  margin-bottom: 1.5rem;
+}
+
+.scoreBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scoreLabel {
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+.scoreValue {
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+
+.vsText {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #FF1493;
+}
+
+.matchArea {
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.emojis {
+  font-size: 4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.gameMessage {
+  font-size: 1.2rem;
+  font-weight: 700;
+  min-height: 1.5em;
+  color: #FF69B4;
+}
+
+.btnPrimary {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #FF69B4, #FF1493);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 15px rgba(255, 20, 147, 0.2);
+  transition: all 0.2s;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(255, 20, 147, 0.3);
+}
+
+.btnPrimary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btnText {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-top: 1rem;
+  padding: 0.5rem;
+}
+
+.history {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-top: 1px dashed #eee;
+  padding-top: 1rem;
+}
+
+.historyList {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+.overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.countdownNumber {
+  font-size: 10rem;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.muteBtn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  z-index: 10;
+}
+
+.loadingOverlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 1rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f0f0f0;
+  border-top: 4px solid #FF1493;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.activeGlow {
+  box-shadow: 0 0 15px rgba(255, 20, 147, 0.4);
+}
